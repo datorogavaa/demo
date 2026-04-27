@@ -1,18 +1,27 @@
 package com.example.demo;
 
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+
 @Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class ProjectMember {
     @EmbeddedId
     private CompositePrimaryKeyForProjectMember compositePrimaryKeyForProjectMember;
     private String role;
 
+
+
     @ManyToOne
-    private ResearchProject researchProjects;
+    @MapsId("projectId")
+    @JoinColumn(name = "project_id")
+    private ResearchProject researchProject;
+
 }

@@ -16,7 +16,7 @@ public class ResearchProject {
     private Long id;
     private String title;
 
-    @OneToOne(mappedBy = "researchProject")
+    @ManyToOne()
     private Professor professor;
 
 }

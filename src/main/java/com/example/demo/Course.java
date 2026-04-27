@@ -5,16 +5,19 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Entity
+@Table(name = "course")
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class Course {
     @EmbeddedId
-    private CompositeKeyForCourse compositeKeyForCourse;
+    private CompositeKeyForCourse id;
 
-
+    @Column(nullable = false)
     private String title;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn( name="department_id",insertable = false,nullable = false, updatable = false)
     private Department department;
 }
